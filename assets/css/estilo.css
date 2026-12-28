@@ -1,0 +1,185 @@
+html{
+    margin: 0px;
+  }
+
+    body{
+      font-family: "Montserrat", serif;
+      margin: 0px;
+    }
+
+    h1{
+      color: #ffffff;
+      font-size: 3em;
+      font-weight: 800;
+    }
+
+    .navbar{
+        background-color: #FFC200;
+        padding: 20px;
+        border: 0px;
+    }
+
+    .navbar-nav{
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-link{
+        color: #ffffff;
+    }
+
+    .nav-link:hover{
+        color: #000;
+    }
+
+    .navbar-brand{
+        color: #ffffff;
+    }
+
+    .navbar-brand:hover{
+        color: #ffffff;
+    }
+
+    .btn-rede{
+        border: 1px solid #ffffff;
+        border-radius: 0px;
+        color: #ffffff;
+        background-color: transparent;
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .btn-rede:hover{
+        border: 1px solid #ffffff;
+        border-radius: 0px;
+        color: #000;
+        background-color:#FFC200;
+        border: 1px solid #000;
+    }
+
+    .banner {
+display: flex;
+justify-content: flex-start; /* Alinhamento à esquerda por padrão */
+align-items: center;
+background-color: #FFC200;
+background-image: url("assets/img/banner.png");
+background-position: center; /* Centraliza a imagem */
+background-size: cover; /* Garante que a imagem cubra todo o container */
+height: 100vh;
+margin: 0;
+padding: 0 20px; /* Adiciona um pequeno espaçamento nas laterais */
+}
+
+.banner h1,
+.banner p,
+.banner button {
+margin: 0; /* Remove margens indesejadas */
+}
+
+/* Media Query para telas menores (celulares) */
+@media (max-width: 576px) {
+.banner {
+background-image: url('assets/img/banner-mobile.png'); /* Imagem para mobile */
+background-position: center; /* Centraliza a imagem */
+background-size: cover; /* Garante que a imagem cubra toda a tela */
+justify-content: center; /* Centraliza o conteúdo no mobile */
+text-align: center; /* Centraliza o texto e botões no mobile */
+}
+
+.banner h1 {
+font-size: 2em; /* Ajustando o tamanho da fonte no mobile */
+}
+
+.banner p {
+font-size: 1.5em; /* Ajustando o tamanho da fonte do parágrafo */
+}
+
+.banner button {
+font-size: 1.2em; /* Ajustando o tamanho do botão */
+}
+}
+
+/* Alinhar o conteúdo à esquerda para telas grandes */
+@media (min-width: 992px) {
+.banner {
+justify-content: flex-start; /* Alinha à esquerda em telas grandes */
+padding: 0 5vw; /* Adiciona espaçamento nas laterais em telas grandes */
+}
+
+.banner h1 {
+font-size: 3em; /* Aumenta o tamanho da fonte em telas grandes */
+}
+
+.banner p {
+font-size: 2em; /* Aumenta o tamanho da fonte do parágrafo em telas grandes */
+}
+
+.banner button {
+font-size: 1.5em; /* Aumenta o tamanho do botão em telas grandes */
+}
+}
+
+
+
+    
+    .secao{
+      height: auto;
+      padding-top: 100px;
+      padding-bottom: 100px;
+    }
+
+    .secao h3{
+      font-weight: 700;
+    }
+
+    .secao li{
+      font-size: 1.8em;
+    }
+
+    .secao p{
+      font-size: 1.2em;
+    }
+
+    .titulo{
+      font-size: 3em;
+      font-weight: 800;
+      color: #000;
+    }
+
+    .divisao{
+      height: 480px;
+      background-image: url(assets/img/banner-divisao.png);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .divisao h2{
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 3em;
+      text-align: center;
+    }
+
+    .card{
+      border: 2px solid #FFC200;
+      border-radius: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      margin: 1em;
+      padding: 2em;
+    }
+
+    .card h3{
+      text-align: center;
+      font-size: 25px;
+    
+    }
+
+    .card img{
+      height: 40%;
+      width: auto;
+      margin-bottom: 30px;
+    }

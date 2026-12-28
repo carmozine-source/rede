@@ -1,0 +1,610 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", serif;
+}
+
+html, body{
+    height: 100%;
+}
+
+.logo h3:hover{
+opacity: 0.7;
+}
+
+.logo h3{
+    cursor: pointer;
+}
+
+
+/* Estilo geral do header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #fcca29;
+  flex-wrap: wrap;
+}
+
+.logo-container .logo {
+  width: 200px;
+}
+
+.profile-container {
+  display: flex;
+  align-items: center; /* <- Esse já está certo */
+  gap: 15px;
+}
+
+/* Garante alinhamento vertical perfeito do texto */
+.membro-nome {
+  font-size: 16px;
+  margin: 0;
+  line-height: 1; /* Remove espaçamento vertical extra */
+  display: flex;
+  align-items: center; /* Alinha verticalmente com o botão */
+}
+
+
+/* Estilo do botão */
+
+/* Estilo para o botão de editar */
+.btn-editar {
+    color: #036b3b; /* Cor padrão (cinza escuro) */
+    font-size: 18px; /* Ajusta o tamanho do ícone */
+    transition: color 0.3s ease; /* Transição suave para o hover */
+}
+
+.btn-editar:hover {
+    color: #0aad61; /* Cor de hover (amarelo vibrante) */
+}
+
+/* Estilo para o botão de deletar */
+.btn-deletar {
+    color: #E74C3C; /* Cor padrão (vermelho suave) */
+    font-size: 18px; /* Ajusta o tamanho do ícone */
+    transition: color 0.3s ease; /* Transição suave para o hover */
+}
+
+.btn-deletar:hover {
+    color: #FF6F61; /* Cor de hover (laranja avermelhado) */
+}
+
+
+
+.btn-sair {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-sair:hover {
+  background-color: #b02a37;
+}
+
+.btn-primary{
+    background-color:#FFC200;
+    border-radius: 0px;
+    color: #ffffff;
+    border: 0px;
+    
+}
+
+.btn-primary:hover{
+    background-color:#facb30;
+    color:rgb(56, 54, 54);
+    border-radius: 0px;
+    border: 0px;
+}
+
+.btn-secondary{
+    background-color:#5c5959;
+    color:#ffffff;
+    border-radius: 0px;
+    color: #ffffff;
+    border: 0px;
+}
+
+.btn-secondary:hover{
+    background-color:#aaa3a3;
+    color:#ffffff;
+    border-radius: 0px;
+    color: #ffffff;
+    border: 0px;
+}
+
+/* -------- Responsivo para telas menores -------- */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo-container .logo {
+    width: 150px;
+    margin-bottom: 10px;
+  }
+
+  .profile-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .membro-nome {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .btn-sair {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+}
+
+
+.btn-padrao{
+    background-color:#FFC200;
+    color:rgb(56, 54, 54);
+    border-radius: 0px;
+    color: #ffffff;
+    border: 0px;
+    
+}
+
+.btn-padrao:hover{
+    background-color:#facb30;
+    color:rgb(56, 54, 54);
+    border-radius: 0px;
+    color: white;
+    border: 0px;
+}
+
+ .btn-danger{
+    background-color: #dc3545;
+    color:rgb(56, 54, 54);
+    border-radius: 0px;
+    color: white;
+    border: 0px;
+}
+
+.btn-danger:hover{
+    background-color: #a71a28;
+    color:rgb(56, 54, 54);
+    border-radius: 0px;
+    color: white;
+    border: 0px;
+}
+
+/* ------------------------------------------ */
+
+/* Estilos Gerais */
+
+.main {
+    display: flex;
+    flex-wrap: wrap;
+    height: 100%;
+}
+
+.sidebar {
+    width: 0; /* Começa com a sidebar oculta */
+    background-color: #383636;
+    height: 100%;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.2);
+    transition: width 0.3s ease; /* Transição suave para o expandir/recolher */
+    z-index: 999;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    padding: 0;
+    overflow-x: hidden; /* Esconde conteúdo horizontal quando a barra está fechada */
+}
+
+.sidebar.open {
+    width: 250px; /* Largura quando expandida */
+}
+
+.sidebar h3 {
+    color: #ffffff;
+    font-size: 20px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    padding: 10px 15px;
+    color: #ffffff;
+}
+
+.sidebar a:hover {
+    border-left: 4px solid #ffac2f;
+    background-color: #ebebeb;
+    color: #888;
+    font-weight: bold;
+}
+
+.sidebar hr {
+    border-color: rgba(255, 255, 255, 0.2);
+    width: 100%;
+}
+
+.content {
+    width: 100%;
+    background-color: #ebebeb;
+    margin: 0;
+    box-sizing: border-box;
+    height: auto;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    /* Sidebar Responsiva (começa oculta) */
+    .sidebar {
+        width: 0;
+        padding: 10px 0;
+        z-index: 1000;
+    }
+
+    .sidebar.open {
+        width: 100%; /* Quando expandida, ocupa a tela inteira */
+    }
+
+    /* Contêiner de links em formato de lista */
+    .sidebar a {
+        font-size: 14px;
+        padding: 8px 5px;
+        text-align: center;
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .sidebar hr {
+        display: none;
+    }
+
+    .sidebar > h4 {
+        display: none;
+    }
+
+    .content {
+        width: 100%;
+        height: auto;
+        overflow-y: auto;
+        padding-bottom: 110px;
+    }
+}
+
+
+/* Estilos gerais para o botão de menu */
+.menu-btn-container {
+    width: 100%;  /* Largura total da tela */
+    display: flex;
+    justify-content: right; /* Centraliza o botão */
+    padding: 6px 0; /* Padding para dar espaçamento */
+    background-color: #333; /* Cor de fundo para destacar o botão */
+    padding-right: 5%;
+    
+}
+
+#menu-btn {
+    background-color: #333; /* Cor de fundo do botão */
+    border: none; /* Remove borda */
+    padding: 12px; /* Espaçamento interno */
+    border-radius: 5px; /* Bordas arredondadas */
+    cursor: pointer; /* Muda o cursor para pointer */
+    transition: background-color 0.3s ease; /* Transição suave */
+}
+
+/* Estilo do ícone dentro do botão */
+#menu-btn i {
+    color: #fff; /* Cor branca para o ícone */
+}
+
+/* Efeito hover para o botão */
+#menu-btn:hover {
+    background-color: #555; /* Cor de fundo escurecida ao passar o mouse */
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    /* Ajuste para dispositivos móveis */
+    .menu-btn-container {
+        padding: 6px; /* Aumenta o espaçamento no mobile */
+    }
+    #menu-btn {
+        font-size: 32px; /* Aumenta o tamanho do ícone no mobile */
+    }
+}
+
+
+
+/* Desktop - só mostrar menu desktop */
+.mobile-menu {
+  display: none;
+}
+
+.desktop-menu {
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  .sidebar > h3 {
+    display: none;
+  }
+}
+
+
+/* Mobile (max-width 768px) */@media (max-width: 768px) {
+  .desktop-menu {
+    display: none !important;
+  }
+
+  .mobile-menu {
+    display: block !important;
+    color: white;
+  }
+
+  .mobile-menu h3 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .mobile-menu .linha2 {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+  }
+
+  .mobile-menu .linha2 h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    margin: 0;
+    width: 50%;
+    justify-content: center;
+    color: white;
+  }
+
+  .mobile-menu .links-container {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .mobile-menu .links-container a {
+    color: white;
+    padding: 8px 5px;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+}
+
+
+
+ /* Estilização para formulário de cadastro novo usuário */
+
+.form-estilizado {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 30px;
+    /*border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
+}
+
+.form-estilizado label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-estilizado input,
+.form-estilizado select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+
+
+
+/* estilização para o formulario */
+
+.form-estilizado input:focus,
+.form-estilizado select:focus {
+    border-color: none;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+.form-estilizado button {
+    width: 20%;
+    height: 35px;
+    background-color: rgb(255, 196, 0);
+    color: #464242;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+}
+
+.form-estilizado button:hover {
+    background-color:  #ffa600;
+    transform: scale(1.05);
+}
+
+
+/* Estilo geral do select */
+#grupo {
+    width: auto;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    background-color: #f9f9f9;
+    color: #333;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Cor de fundo das opções ao passar o cursor */
+#grupo option:hover {
+    background-color: #ffe6b3 !important; /* Sobrescreve a cor de fundo com importância */
+    color: #333 !important;              /* Define a cor do texto */
+}
+
+.mensagem-box {
+    display: none;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.5s ease-in-out;
+}
+
+
+/* Estilo base da tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 16px; /* Tamanho padrão da fonte */
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Em dispositivos menores, reduz tamanho de fonte e padding */
+@media (max-width: 768px) {
+    table {
+        font-size: 12px; /* Reduz o tamanho da fonte da tabela */
+    }
+
+    th, td {
+        padding: 4px 6px; /* Reduz o padding interno das células */
+    }
+
+    th, td {
+        word-break: break-word; /* Permite quebra de palavras longas */
+    }
+}
+
+
+/* Estilo base do acordeão */
+.accordion {
+    width: 100%;
+    max-width: 600px;
+    margin: 20px auto;
+    border-radius: 5px;
+    background-color: #f7f7f7;
+}
+
+/* Estilo de cada item do acordeão */
+.accordion-item {
+    border-top: 1px solid #ddd;
+}
+
+.accordion-header {
+    background-color: #fab431;
+    color: #fff;
+    padding: 15px;
+    font-size: 16px;
+    text-align: left;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    transition: background-color 0.3s;
+    margin-bottom: 30px;
+}
+
+/* Hover para o título do acordeão */
+.accordion-header:hover {
+    background-color: #444;
+}
+
+/* Esconde o conteúdo do acordeão inicialmente */
+.accordion-content {
+    padding: 15px;
+    background-color: #fff;
+    display: none;
+    font-size: 14px;
+    color: #333;
+    border-top: 1px solid #ddd;
+
+}
+
+/* Estilo para mostrar o conteúdo quando o acordeão for aberto */
+.accordion-item.active .accordion-content {
+    display: block;
+}
+
+/* Adiciona um ícone ou sinal de abrir/fechar ao lado do cabeçalho */
+.accordion-header::after {
+    
+    font-size: 20px;
+    color: #fff;
+    float: right;
+    transition: transform 0.3s ease;
+}
+
+/* Muda o ícone para "menos" quando o acordeão estiver aberto */
+.accordion-item.active .accordion-header::after {
+    content: '−';
+    transform: rotate(180deg); /* Roda o ícone quando abrir */
+}
+
+ .titulo {
+            background-color: #ffffff;
+            padding: 15px;
+            display: flex;
+            justify-content: left;
+            align-items: center;
+            border-left: 10px solid #ffc107;
+        }
+
+
+.agencia {
+color: #f39200;
+text-decoration: none;
+font-weight: 800;
+}
+
+.agencia:hover{
+color: #d46700
+}
