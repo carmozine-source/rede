@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rede de Negócios</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+
+              /* Estilo para o botão Back to Top */
+#backToTop {
+position: fixed;
+bottom: 20px;
+right: 20px;
+background-color: #424242;
+color: white;
+border: none;
+padding: 10px 15px;
+font-size: 20px;
+display: none;
+cursor: pointer;
+transition: opacity 0.3s ease;
+}
+
+/* Animação de deslizamento */
+#backToTop.show {
+opacity: 1;
+}
+        body {
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .gallery-title {
+            font-weight: 700;
+            color: #222;
+        }
+
+        .logo-card {
+            background: #fff;
+            border: none;
+            /*border-radius: 14px;*/
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo-image-wrapper {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: #fff;
+            overflow: hidden;
+        }
+
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s ease;
+        }
+
+        .logo-card:hover .logo-image {
+            transform: scale(1.08);
+        }
+
+        .logo-name {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card-buttons {
+            padding: 0 20px 20px;
+        }
+
+        .card-buttons .btn {
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+       .btn-custom {
+            background-color: #ffc107;
+            color: #000;
+            border: 2px solid #ffc107;
+            font-weight: 600;
+            /*border-radius: 8px;*/
+            transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.btn-custom i {
+    margin-right: 5px;
+}
+
+
+        @media (max-width: 575.98px) {
+            .logo-image-wrapper {
+                height: 150px;
+                padding: 15px;
+            }
+
+            .logo-name {
+                font-size: 14px;
+            }
+
+            .card-buttons {
+                padding: 0 10px 12px;
+            }
+
+            .card-buttons .btn {
+                font-size: 12px;
+                padding: 6px 8px;
+            }
+        }
+
+        .nav-link2{
+color: #ffffff;
+text-decoration: none; 
+}
+
+.nav-link2:hover{
+color: #ffC200;
+}
+
+
+.divisao {
+    min-height: 480px;
+    background-image: url("assets/logotipos/topo2.jpg");
+    background-size: cover;
+    background-position: top;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+
+    color: #ffffff;
+    border-bottom: #ffc107 solid 10px;
+}
+
+/* Container que recebe todo o conteúdo */
+.banner-container {
+    width: 100%;
+}
+
+/* Conteúdo do banner */
+.banner-insight {
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+
+   
+}
+
+/* Imagem */
+.banner-imagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    
+}
+
+.banner-imagem img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* Texto */
+.banner-texto {
+    padding: 40px 50px;
+}
+
+.banner-texto h2 {
+    margin: 0;
+
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 3em;
+    line-height: 1.15;
+}
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 991px) {
+
+    .divisao {
+        min-height: auto;
+        padding: 60px 0;
+    }
+
+    .banner-texto h2 {
+        font-size: 2.3em;
+    }
+
+}
+
+
+/* =========================
+   CELULAR
+   ========================= */
+
+@media (max-width: 767px) {
+
+    .divisao {
+        padding: 40px 0;
+    }
+
+    .banner-insight {
+        flex-direction: column;
+      
+    }
+
+    .banner-imagem {
+        padding: 30px 20px 10px;
+    }
+
+    .banner-imagem img {
+        max-height: 200px;
+    }
+
+    .banner-texto {
+        padding: 25px 20px 35px;
+        text-align: center;
+    }
+
+    .banner-texto h2 {
+        font-size: 1.8em;
+    }
+
+}
+
+.btn-outros-grupos {
+    display: inline-block;
+    min-width: 220px;
+    padding: 14px 30px;
+    background: #FFC200;
+    color: #000;
+    /*border: 2px solid #FFC200;*/
+    /*border-radius: 50px;*/
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-outros-grupos:hover {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+    transform: translateY(-2px);
+}
+
+
+
+    </style>
+</head>
+
+<body>
+
+     <!-- Banner divisão -->
+<div class="container-fluid divisao">
+
+    <div class="container banner-container">
+
+        <div class="row align-items-center banner-insight">
+
+            <!-- Imagem -->
+            <div class="col-md-4 banner-imagem">
+                <img src="assets/img/engrenagem.png" alt="Grupo Insight" class="img-fluid">
+            </div>
+
+            <!-- Texto -->
+            <div class="col-md-8 banner-texto">
+                <h2 style="color: #ffc107;">
+                    REDE DE NEGÓCIOS ACIF
+                </h2>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Banner divisão -->
+
+
+    <div class="container py-5">
+
+        <!-- Título -->
+     <div class="text-center mb-5">
+
+    <img src="assets/img/insight.png" class="d-block mx-auto logo-grupo" alt="Grupo Insight">
+
+    <h2 class="gallery-title">Conexões, oportunidades, parcerias e negócios.</h2>
+    <p>Confira as empresas que fazem parte do Grupo Insight!</p>
+
+</div>
+
+        <!-- Galeria -->
+        <div class="row g-4">
+
+          <!-- 01 - ANA CAROLINA ESTÉTICA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/ana_carolina.jpg"
+                 class="logo-image" alt="ANA CAROLINA ESTÉTICA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="#" class="btn btn-custom flex-fill"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 02 - AVILAR MÓVEIS PLANEJADOS -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/avilar.jpg"
+                 class="logo-image" alt="AVILAR MÓVEIS PLANEJADOS">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/avilar_moveisplanejados" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 03 - BI DIN PERFUMARIA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/bi_din.jpg"
+                 class="logo-image" alt="BI DIN PERFUMARIA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="#" class="btn btn-custom flex-fill"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 04 - BMZ RODRIGUES -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/bmz_rodrigues.jpg"
+                 class="logo-image" alt="BMZ RODRIGUES">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/bmzrodrigues?utm_source=qr&igsh=MW51OWd1N2I3b2N0Mw==&igsi=MW51OWd1N2I3b2N0Mw==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 05 - CARESI CURSOS -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/caresi.jpg"
+                 class="logo-image" alt="CARESI CURSOS">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="#" class="btn btn-custom flex-fill"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 06 - CONCEPT INOVA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/concept_inova.jpg"
+                 class="logo-image" alt="CONCEPT INOVA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/conceptinova?igsi=ZXV4YzMxb2QxaWx4&utm_source=qr" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 07 - DIAMANTE CRÉDITO IMOBILIÁRIO -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/diamante.jpg"
+                 class="logo-image" alt="DIAMANTE CRÉDITO IMOBILIÁRIO">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/diamante.franca?igsh=MXZkNnVwbmprMmF6dQ==" class="btn btn-custom flex-fill"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 08 - F16 PAY MEIOS DE PAGAMENTO -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/f16_pay.jpg"
+                 class="logo-image" alt="F16 PAY MEIOS DE PAGAMENTO">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/rubens.f16pay?igsh=MTN5ajJseGxkdXQyOQ==&igsi=MTN5ajJseGxkdXQyOQ==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 09 - FENIX INVEST -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/fenix.jpg"
+                 class="logo-image" alt="FENIX INVEST">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/fenixinvest.oficial?igsh=cTZicXY4dDBxOTgz" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 10 - FORMIC -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/formic.jpg"
+                 class="logo-image" alt="FORMIC">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/matheus_formic?igsh=MXZ4aGJ5ZWZoNGFuOA%3D%3D&utm_source=qr" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 11 - HARAVI -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/haravi.jpg"
+                 class="logo-image" alt="HARAVI">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/haraviengenharia?igsh=MXkwdmdkbGs2cG43Yw==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 12 - IGOR BATISTA ADOVGADOS -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/igor_batista.jpg"
+                 class="logo-image" alt="IGOR BATISTA ADOVGADOS">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/igorbatistaadvogados?igsi=MW93YmdyaXhwbHFrdw==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 13 - IMPERIAL BATERIAS -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/imperial.jpg"
+                 class="logo-image" alt="IMPERIAL BATERIAS">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/imperialbateriasfranca?igsh=em9ncjF5bGFqeGMy&utm_source=qr" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 14 - INSTITUTO BLACK BELT -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/instituto_black_belt.jpg"
+                 class="logo-image" alt="INSTITUTO BLACK BELT">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/ricardocintram_metodo_cintra?igsh=N2JlZTc0NWgxdTBq" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 15 - JULIANA GRANADO -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/juliana_granado.jpg"
+                 class="logo-image" alt="JULIANA GRANADO">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/julianagranado.adv?igsh=MW5qeXB4bHk4eDhuaQ==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 16 - LABELLA CLEAN -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/labella_clean.jpg"
+                 class="logo-image" alt="LABELLA CLEAN">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/labella_clean_limpeza_profunda?igsi=MXVsOWlheXc4c3Rldw%3D%3D&utm_source=qr" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 17 - LUCAS RIBEIRO -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/lucas_ribeiro.jpg"
+                 class="logo-image" alt="LUCAS RIBEIRO">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/imoveis.lucasribeiro/" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 18 - LUCIANA FREITAS ARQUITETURA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/luciana_freitas.jpg"
+                 class="logo-image" alt="LUCIANA FREITAS ARQUITETURA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/arq._lucianafreitas?igsh=NjA0bDEzNzljMWE2&igsi=NjA0bDEzNzljMWE2" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 19 - LUCS ELÉTRICA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/lucs.jpg"
+                 class="logo-image" alt="LUCS ELÉTRICA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/lucseletrica?utm_source=qr&igsh=djVpamg4cmdiNWJx" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 20 - MC TOPOGRAFIA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/mc-topografia.jpg"
+                 class="logo-image" alt="MC TOPOGRAFIA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/mctopografiafranca?igsh=MWxkZjhzZXRzbDloag==&igsi=MWxkZjhzZXRzbDloag==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 21 - MINDSCORE -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/mindscore.jpg"
+                 class="logo-image" alt="MINDSCORE">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/mindscore.tech?igsh=MWRiZDRxamU3ZjVoZQ==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 22 - ODCO -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/odco.jpg"
+                 class="logo-image" alt="ODCO">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/odco.brasil?igsh=NWN6MWxhd20wZXNp&igsi=NWN6MWxhd20wZXNp&utm_source=qr" class="btn btn-custom flex-fill"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 23 - RODRIGUES AUTO CENTER -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/rodrigues_auto_center.jpg"
+                 class="logo-image" alt="RODRIGUES AUTO CENTER">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/rodrigues_autocenter?igsh=a24xMjAydHdoN3pl" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 24 - SANTA GIANNA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/santa_gianna.jpg"
+                 class="logo-image" alt="SANTA GIANNA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/santagiannacontabilidade?igsi=MW9pam01bzVjaXl3eg==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 25 - SB INTERIORES -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/sb_interiores.jpg"
+                 class="logo-image" alt="SB INTERIORES">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/sabrina.sbprojetos?igsi=N3llMGVta3dibzFy&utm_source=qr" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+<!-- 26 - STCT NÁUTICA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/stct_nautica.jpg"
+                 class="logo-image" alt="STCT NÁUTICA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/stctnautica_henriclaus?igsh=MWd0aXJ5NnBwMHN3dg==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+
+<!-- 26A - ZARPEI -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/zarpei_franca.jpg"
+                 class="logo-image" alt="ZARPEI FRANCA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="https://www.instagram.com/stctnautica_henriclaus?igsh=MWd0aXJ5NnBwMHN3dg==" class="btn btn-custom flex-fill" target="_blank"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+
+<!-- 27 - W1 CONSULTORIA -->
+<div class="col-6 col-lg-3">
+    <div class="logo-card">
+        <div class="logo-image-wrapper">
+            <img src="assets/logotipos/w1_consultoria.jpg"
+                 class="logo-image" alt="W1 CONSULTORIA">
+        </div>
+
+        <div class="card-buttons d-flex gap-2">
+            <a href="#" class="btn btn-custom flex-fill"><i class="bi bi-instagram"></i> Instagram</a>
+        </div>
+    </div>
+</div>
+
+
+   <div class="row text-center mt-5">
+    <div class="col-12">
+        <a href="index.php#grupos" class="btn btn-outros-grupos">
+            Veja outros grupos
+        </a>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+    <!--rodape-->
+      <div class="container-fluid" style="background-color: #000; height: 80vh;">
+      <div class="container">
+      <div class="row">
+      <div class="col" style="padding-top: 10%; flex-direction: column;"><img src="assets/img/logo-rodape.png" class="img-fluid" style="width: 70%;"></div>
+      <div class="col"style="padding-top: 5%; color:#ffffff;">
+      <h3 style="font-weight: 600;">Menu</h3>
+      <a class="nav-link2" href="#arede">A REDE</a><br>
+      <a class="nav-link2" href="#beneficios">BENEFÍCIOS</a><br>
+      <a class="nav-link2" href="#metodologia">METODOLOGIA</a><br>
+      <a class="nav-link2" href="#planos">PLANOS</a><br>
+      <a class="nav-link2" href="#">CONTATO</a><br>
+      <a class="nav-link2" href="#faq">FAQ</a><br>
+      <a class="nav-link2" href="#">LOGIN</a><br>   
+      <a class="nav-link2" href="login.php">ADMIN</a><br>
+      </div>
+      <div class="col"style="padding-top: 5%; color:#ffffff;">
+      <h3 style="font-weight: 600;">Localização</h3>
+      <p>R. Monsenhor Rosa, 1940 - Centro<br>
+      Franca - SP - CEP 14400-670</p>
+      <p><strong>Atendimento:</strong></p>
+      <p>Seg. a Sex. das 8h às 18h</p>
+      <p><strong>Dúvidas, Reclamações e Sugestões</strong></p>
+      <p><strong>Entre em contato conosco:</strong></p>
+      <p>(16) 3711-1700 - (16) 9 9973 0195</p>
+      <p>CNPJ: 47985577/0001-63</p>
+      </div>
+      </div>
+      <div class="row" style="border-bottom: 2px solid #ffC200; margin-top: 50px;"></div>
+      <div class="row text-center" style="color: #ffffff; margin-top: 30px;"><p>Todos os direitos resevado ACIF - Desenvolvido por <a href="https://www.acifranca.com.br/agenciaacif/" target="_blank" style="color:#ffC200; text-decoration: none; ">AGÊNCIA ACIF</a></p>
+      </div>
+      <!-- Fim rodape-->
+
+      
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Botão Back to Top -->
+<button id="backToTop" type="button" aria-label="Voltar ao topo">
+    ↑
+</button>
+
+<script>
+    const backToTop = document.getElementById('backToTop');
+
+    // Exibir o botão ao rolar a página
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 100) {
+            backToTop.style.display = 'block';
+        } else {
+            backToTop.style.display = 'none';
+        }
+    });
+
+    // Voltar para o topo
+    backToTop.addEventListener('click', function () {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+
+</body>
+</html>
